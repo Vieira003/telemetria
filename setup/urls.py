@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import path, include
+from django.views.generic import TemplateView
 from rest_framework.routers import DefaultRouter
 from api_telemetria.views import VehicleViewSet, MeasurementViewSet
 
@@ -23,5 +24,6 @@ router.register(r'vehicles', VehicleViewSet)
 router.register(r'measurements', MeasurementViewSet)
 
 urlpatterns = [
+    path('', TemplateView.as_view(template_name='api_telemetria/index.html'), name='home'),
     path('api/', include(router.urls)),
 ]
